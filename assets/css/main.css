@@ -92,11 +92,12 @@ button { font-family: var(--font-body); }
 
 /* Desktop links */
 .nav-links { display: none; align-items: center; justify-self: center; gap: .18rem; list-style: none; }
-.nav-links a { color: var(--muted); text-decoration: none; font-size: .82rem; font-weight: 500; padding: .44rem .82rem; border-radius: 6px; transition: all .2s; letter-spacing: .01em; position: relative; }
-.nav-links a::after { content: ''; position: absolute; bottom: 2px; left: .82rem; right: .82rem; height: 1.5px; background: var(--gold); border-radius: 1px; transform: scaleX(0); transition: transform .22s var(--spring); }
-.nav-links a:hover { color: var(--ink); }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 600; padding: .5rem .72rem; border-radius: 8px; transition: all .2s; letter-spacing: .005em; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: 2px; left: .72rem; right: .72rem; height: 1.5px; background: var(--gold); border-radius: 1px; transform: scaleX(0); transition: transform .22s var(--spring); }
+.nav-links a:hover { color: var(--ink); background: var(--warm-grey); }
+.nav-links a:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
 .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
-.nav-links a.active { color: var(--ink); font-weight: 600; }
+.nav-links a.active { color: var(--ink); font-weight: 700; background: var(--warm-grey); }
 .nav-actions { display: none; align-items: center; justify-self: end; gap: .6rem; }
 .btn-nav-cta { background: var(--forest) !important; color: var(--gold) !important; padding: .44rem .85rem !important; border-radius: 6px !important; font-weight: 600 !important; font-size: .8rem !important; transition: all .22s var(--spring) !important; letter-spacing: .01em; }
 .btn-nav-cta:hover { background: var(--gold) !important; color: var(--forest) !important; transform: none !important; }
@@ -155,7 +156,8 @@ button { font-family: var(--font-body); }
 @media(min-width:1100px) { .nav-inner { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); } .nav-links,.nav-actions { display: flex; } .nav-toggle, .drawer { display: none !important; } }
 @media(min-width:1100px) and (max-width:1240px) {
   .nav-links { gap: 0; }
-  .nav-links a { font-size: .74rem; padding-left: .48rem; padding-right: .48rem; }
+  .nav-links a { font-size: .84rem; padding-left: .42rem; padding-right: .42rem; }
+  .nav-links a::after { left: .42rem; right: .42rem; }
   .btn-nav-cta { padding-left: .62rem !important; padding-right: .62rem !important; }
   .header-icon-link { width: 34px; height: 34px; }
   .nav-actions { gap: .35rem; }
@@ -570,7 +572,7 @@ section { padding: 4.5rem 0; position: relative; }
 .home-quote-mark { height: 2rem; color: var(--gold); font-family: var(--font-display); font-size: 3.8rem; line-height: 1; }
 .home-testimonial-card > p { flex: 1; margin: .65rem 0 1.1rem; color: rgba(255,255,255,.85); font-family: var(--font-display); font-size: 1.06rem; font-style: italic; font-weight: 300; line-height: 1.6; }
 .home-quote-author { display: flex; align-items: center; gap: .65rem; padding-top: .8rem; border-top: 1px solid rgba(255,255,255,.12); }
-.home-quote-avatar { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(212,168,67,.15); color: var(--gold-2); font-family: var(--font-display); font-size: 1rem; }
+.home-quote-photo { display: block; width: 42px; height: 42px; flex: 0 0 42px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; object-fit: cover; box-shadow: 0 3px 10px rgba(0,0,0,.18); }
 .home-quote-author strong,.home-quote-author span { display: block; }
 .home-quote-author strong { color: white; font-size: .76rem; }
 .home-quote-author span { color: rgba(255,255,255,.45); font-size: .66rem; }
@@ -650,7 +652,7 @@ body { background: var(--cream); color: var(--ink); }
 #topbar strong { color: #c8e8d2; }
 #topbar a { color: #b9e7c6; border-bottom-color: rgba(185,231,198,.4); }
 #navbar { background: rgba(255,255,255,.97); border-bottom-color: #e4eee7; }
-.nav-links a { color: #607368; }
+.nav-links a { color: #53685b; }
 .nav-links a:hover,.nav-links a.active { color: var(--forest); }
 .nav-links a::after { background: var(--sage); }
 .btn-nav-cta { background: var(--sage) !important; color: white !important; box-shadow: 0 5px 14px rgba(22,132,81,.16); }

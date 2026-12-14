@@ -19,26 +19,25 @@ body{background:var(--warm-grey);font-family:'Figtree',sans-serif}
 body::before{display:none}
 
 /* Layout */
-.aw{display:flex;min-height:100vh}
-
-/* Sidebar */
-.sb{width:40vw;background:var(--forest);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;overflow-y:auto;transition:transform .3s var(--spring)}
-.sb-brand{padding:1rem 1.1rem .9rem;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:.6rem}
-.sb-mark{width:32px;height:32px;padding:3px;border-radius:8px;background:white;border:1px solid rgba(255,255,255,.2);object-fit:contain;flex-shrink:0}
-.sb-name{font-family:var(--font-display);font-size:.85rem;font-weight:300;color:white;display:block;line-height:1.15}
-.sb-sub{font-size:.54rem;color:rgba(255,255,255,.22);text-transform:uppercase;letter-spacing:.07em;display:block}
-.sb-sec{font-size:.54rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:rgba(255,255,255,.18);padding:.9rem 1.1rem .3rem;display:block}
-.sb-a{display:flex;align-items:center;gap:.55rem;padding:.55rem 1.1rem;color:rgba(255,255,255,.42);text-decoration:none;font-size:.8rem;font-weight:500;transition:all .15s;border-left:2px solid transparent}
-.sb-a i{font-size:.88rem;width:15px;text-align:center;flex-shrink:0}
-.sb-a:hover{color:rgba(255,255,255,.78);background:rgba(255,255,255,.04)}
-.sb-a.on{color:var(--gold-2);background:rgba(212,168,67,.07);border-left-color:var(--gold)}
-.sb-foot{margin-top:auto;padding:.85rem 1.1rem;border-top:1px solid rgba(255,255,255,.06)}
-.sb-who{font-size:.66rem;color:rgba(255,255,255,.25);margin-bottom:.55rem}
-.sb-who strong{color:rgba(255,255,255,.5);display:block}
+.aw{min-height:100vh}
+.admin-header{position:sticky;top:0;z-index:200;padding:.75rem 1.25rem}
+.admin-nav{max-width:1440px;min-height:64px;margin:0 auto;padding:.45rem .65rem;background:white;border:1px solid var(--border);border-radius:999px;box-shadow:0 8px 26px rgba(26,26,24,.07);display:flex;align-items:center;gap:.75rem}
+.admin-brand{display:flex;align-items:center;gap:.55rem;padding:0 .5rem;text-decoration:none;flex-shrink:0}
+.admin-mark{width:42px;height:42px;padding:4px;border-radius:50%;background:var(--forest);object-fit:contain}
+.admin-brand-name{font-family:var(--font-display);font-size:.85rem;font-weight:500;color:var(--ink);white-space:nowrap}
+.admin-links{display:flex;align-items:center;justify-content:center;gap:.2rem;flex:1;min-width:0}
+.admin-link{display:flex;align-items:center;justify-content:center;gap:.42rem;padding:.68rem .78rem;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.76rem;font-weight:500;white-space:nowrap;transition:background .18s,color .18s}
+.admin-link i{font-size:1rem}
+.admin-link:hover{background:var(--warm-grey);color:var(--ink)}
+.admin-link.on{background:var(--forest);color:white}
+.admin-account{display:flex;align-items:center;gap:.6rem;padding-left:.7rem;border-left:1px solid var(--border);flex-shrink:0}
+.admin-user{font-size:.69rem;color:var(--dim);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-signout{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--red);text-decoration:none;transition:background .18s}
+.admin-signout:hover{background:rgba(192,57,43,.08)}
 
 /* Main */
-.main{margin-left:40vw;flex:1;display:flex;flex-direction:column;min-height:100vh}
-.topb{background:white;border-bottom:1px solid var(--border);padding:.75rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100;box-shadow:0 1px 6px rgba(26,26,24,.04)}
+.main{display:flex;flex-direction:column;min-height:calc(100vh - 88px)}
+.topb{background:white;border-bottom:1px solid var(--border);padding:.75rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:88px;z-index:100;box-shadow:0 1px 6px rgba(26,26,24,.04)}
 .topb-title{font-family:var(--font-display);font-size:1rem;font-weight:300;color:var(--ink)}
 .topb-sub{font-size:.66rem;color:var(--dim);margin-top:.05rem}
 .ct{padding:1.25rem}
@@ -63,46 +62,59 @@ body::before{display:none}
 .sc{background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:1rem;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(26,26,24,.04)}
 .sc-bar{position:absolute;top:0;left:0;bottom:0;width:2px;border-radius:2px 0 0 2px}
 
-/* Mobile */
-.sb-tog{display:none;position:fixed;bottom:1.25rem;left:1.25rem;width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--gold);border:none;font-size:1.05rem;z-index:300;cursor:pointer;box-shadow:var(--sh-lg);align-items:center;justify-content:center}
-
+.mobile-nav,.mobile-more{display:none}
+@media(max-width:1100px){
+  .admin-link{width:42px;height:42px;padding:.5rem}
+  .admin-link span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+}
 @media(max-width:860px){
-  .sb{transform:translateX(-100%)}
-  .sb.mo{transform:translateX(0)}
-  .main{margin-left:0}
-  .sb-tog{display:flex}
-  .ct{padding:.9rem}
+  .admin-header{display:none}
+  .main{min-height:100vh}
+  .topb{top:0;padding:.75rem 1rem}
+  .ct{padding:.9rem;padding-bottom:6.25rem}
   .at{font-size:.72rem}
   .at th,.at td{padding:.5rem .6rem}
+  .mobile-nav{position:fixed;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;display:flex;align-items:center;justify-content:space-around;gap:.15rem;width:min(520px,calc(100% - 1.5rem));padding:.45rem;background:rgba(255,255,255,.97);border:1px solid var(--border);border-radius:999px;box-shadow:0 10px 32px rgba(26,26,24,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .mobile-nav a,.mobile-more-toggle{min-width:0;flex:1;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.16rem;border:0;border-radius:999px;background:transparent;color:var(--muted);text-decoration:none;font:inherit;font-size:.61rem;font-weight:500;cursor:pointer}
+  .mobile-nav a i,.mobile-more-toggle i{font-size:1.12rem;line-height:1}
+  .mobile-nav a.on,.mobile-more-toggle.on{background:var(--forest);color:white}
+  .mobile-more-toggle[aria-expanded="true"]{background:var(--forest);color:white}
+  .mobile-more-wrap{position:relative;display:flex;flex:1;min-width:0}
+  .mobile-more{position:absolute;right:0;bottom:calc(100% + .65rem);width:210px;padding:.45rem;background:white;border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 32px rgba(26,26,24,.18)}
+  .mobile-more[hidden]{display:none}
+  .mobile-more a{flex-direction:row;justify-content:flex-start;gap:.65rem;min-height:42px;padding:.55rem .7rem;border-radius:12px;font-size:.78rem}
+  .mobile-more a i{width:18px;font-size:1rem;text-align:center}
+  .mobile-more a:hover,.mobile-more a.on{background:var(--warm-grey);color:var(--forest)}
+  .mobile-more-user{padding:.55rem .7rem .65rem;border-bottom:1px solid var(--border);margin-bottom:.25rem;font-size:.68rem;color:var(--dim)}
 }
 </style>
 </head>
 <body>
 <div class="aw">
-<aside class="sb" id="sb">
-  <div class="sb-brand">
-    <img class="sb-mark" src="../assets/images/ajira-icon-only.svg" alt="AJira Digital Club">
-    <div><span class="sb-name">AJira Admin</span><span class="sb-sub">Zetech University</span></div>
-  </div>
-  <span class="sb-sec">Main</span>
-  <a href="index.php"    class="sb-a <?=$pg==='dash'?'on':''?>"><i class="bi bi-speedometer2"></i> Dashboard</a>
-  <a href="members.php"  class="sb-a <?=$pg==='mem'?'on':''?>"><i class="bi bi-people"></i> Members</a>
-  <span class="sb-sec">Club</span>
-  <a href="events.php"   class="sb-a <?=$pg==='ev'?'on':''?>"><i class="bi bi-calendar3"></i> Events</a>
-  <a href="notifications.php" class="sb-a <?=$pg==='notif'?'on':''?>"><i class="bi bi-bell"></i> Notifications</a>
-  <a href="library.php" class="sb-a <?=$pg==='lib'?'on':''?>"><i class="bi bi-folder2-open"></i> File Library</a>
-  <a href="messages.php" class="sb-a <?=$pg==='msg'?'on':''?>"><i class="bi bi-envelope"></i> Messages</a>
-  <a href="export.php"   class="sb-a"><i class="bi bi-download"></i> Export CSV</a>
-  <span class="sb-sec">System</span>
-  <a href="settings.php" class="sb-a <?=$pg==='set'?'on':''?>"><i class="bi bi-gear"></i> Settings</a>
-  <a href="../index.php" class="sb-a" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View Site</a>
-  <div class="sb-foot">
-    <div class="sb-who">Logged in as<strong><?=e($_SESSION['admin_user']??'admin')?></strong></div>
-    <a href="?logout=1" class="sb-a" style="color:rgba(220,80,80,.65);border-left:none;border-radius:7px" onmouseenter="this.style.background='rgba(220,80,80,.07)'" onmouseleave="this.style.background=''">
-      <i class="bi bi-box-arrow-right"></i> Sign Out
+<header class="admin-header">
+  <nav class="admin-nav" aria-label="Admin navigation">
+    <a class="admin-brand" href="index.php" aria-label="AJira Admin dashboard">
+      <img class="admin-mark" src="../assets/images/ajira-icon-only.svg" alt="">
+      <span class="admin-brand-name">AJira Admin</span>
     </a>
-  </div>
-</aside>
+    <div class="admin-links">
+      <a href="index.php" class="admin-link <?=$pg==='dash'?'on':''?>" title="Dashboard" <?=$pg==='dash'?'aria-current="page"':''?>><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+      <a href="members.php" class="admin-link <?=$pg==='mem'?'on':''?>" title="Members" <?=$pg==='mem'?'aria-current="page"':''?>><i class="bi bi-people"></i><span>Members</span></a>
+      <a href="events.php" class="admin-link <?=$pg==='ev'?'on':''?>" title="Events" <?=$pg==='ev'?'aria-current="page"':''?>><i class="bi bi-calendar3"></i><span>Events</span></a>
+      <a href="notifications.php" class="admin-link <?=$pg==='notif'?'on':''?>" title="Notifications" <?=$pg==='notif'?'aria-current="page"':''?>><i class="bi bi-bell"></i><span>Notifications</span></a>
+      <a href="library.php" class="admin-link <?=$pg==='lib'?'on':''?>" title="File Library" <?=$pg==='lib'?'aria-current="page"':''?>><i class="bi bi-folder2-open"></i><span>File Library</span></a>
+      <a href="messages.php" class="admin-link <?=$pg==='msg'?'on':''?>" title="Messages" <?=$pg==='msg'?'aria-current="page"':''?>><i class="bi bi-envelope"></i><span>Messages</span></a>
+      <a href="ideas.php" class="admin-link <?=$pg==='ideas'?'on':''?>" title="Member Ideas" <?=$pg==='ideas'?'aria-current="page"':''?>><i class="bi bi-lightbulb"></i><span>Ideas</span></a>
+      <a href="export.php" class="admin-link" title="Export CSV"><i class="bi bi-download"></i><span>Export CSV</span></a>
+      <a href="settings.php" class="admin-link <?=$pg==='set'?'on':''?>" title="Settings" <?=$pg==='set'?'aria-current="page"':''?>><i class="bi bi-gear"></i><span>Settings</span></a>
+      <a href="../index.php" class="admin-link" title="View Site" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i><span>View Site</span></a>
+    </div>
+    <div class="admin-account">
+      <span class="admin-user"><?=e($_SESSION['admin_user']??'admin')?></span>
+      <a href="?logout=1" class="admin-signout" aria-label="Sign out" title="Sign out"><i class="bi bi-box-arrow-right"></i></a>
+    </div>
+  </nav>
+</header>
 
 <main class="main">
   <div class="topb">

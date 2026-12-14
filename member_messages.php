@@ -42,15 +42,20 @@ $conversations=$statement->fetchAll();
 $repliesByMessage=[];
 $statement=db()->prepare("SELECT r.*,a.username AS admin_name FROM contact_message_replies r LEFT JOIN admin_users a ON a.id=r.sender_admin_id WHERE r.contact_message_id IN (SELECT id FROM contact_messages WHERE member_id=?) ORDER BY r.created_at,r.id");
 $statement->execute([$memberId]);
-foreach($statement->fetchAll() as $reply) $repliesByMessage[(int)$reply['contact_message_id']][]=$reply;
+$lastAdminReplyId=0;
+foreach($statement->fetchAll() as $reply){
+  $repliesByMessage[(int)$reply['contact_message_id']][]=$reply;
+  if($reply['sender_type']==='admin') $lastAdminReplyId=max($lastAdminReplyId,(int)$reply['id']);
+}
 
 $pageTitle='My Messages'; include '_head.php';
 ?>
 <section class="member-profile-page"><div class="wrap" style="max-width:820px">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
     <div><div class="pg-label"><i class="bi bi-chat-dots"></i> Member portal</div><h1 style="font-family:var(--font-display);font-weight:300;font-size:2rem;margin:.35rem 0 0">My <em>messages</em></h1></div>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn-forest btn-sm" href="contact.php"><i class="bi bi-plus-lg"></i> New conversation</a><a class="btn btn-outline btn-sm" href="member_profile.php"><i class="bi bi-person-circle"></i> My profile</a></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn-forest btn-sm" href="contact.php"><i class="bi bi-plus-lg"></i> New conversation</a><a class="btn btn-outline btn-sm" href="member_group_chat.php"><i class="bi bi-chat-square-text"></i> Group chat</a><a class="btn btn-outline btn-sm" href="member_ideas.php"><i class="bi bi-lightbulb"></i> Share an idea</a><a class="btn btn-outline btn-sm" href="member_profile.php"><i class="bi bi-person-circle"></i> My profile</a><button id="message-alert-toggle" type="button" class="btn btn-outline btn-sm" aria-pressed="false">Enable message alerts</button></div>
   </div>
+  <div id="message-activity-status" role="status" aria-live="polite" style="font-size:.72rem;color:var(--sage);margin:-.8rem 0 1rem">Live message alerts active</div>
   <?php if($errors): ?><div role="alert" style="background:rgba(192,57,43,.06);padding:.8rem 1rem;border-radius:var(--r);margin-bottom:1rem;color:var(--red);font-size:.84rem"><?php foreach($errors as $error): ?><div><?=e($error)?></div><?php endforeach; ?></div><?php endif; ?>
   <?php if(!$conversations): ?>
     <div class="card" style="padding:1.5rem"><p style="color:var(--muted);font-size:.88rem;margin:0">You have no conversations yet.</p><a class="btn btn-forest btn-sm" href="contact.php" style="margin-top:1rem"><i class="bi bi-send"></i> Start a conversation</a></div>
@@ -79,4 +84,34 @@ $pageTitle='My Messages'; include '_head.php';
     </article>
   <?php endforeach; endif; ?>
 </div></section>
+<script>
+(()=>{
+  let replyCursor=<?=json_encode($lastAdminReplyId)?>;
+  const status=document.getElementById('message-activity-status');
+  let polling=false;
+  const poll=async()=>{
+    if(polling)return;
+    polling=true;
+    try{
+      const response=await fetch('message_activity.php?reply_after='+replyCursor,{headers:{Accept:'application/json'},cache:'no-store'});
+      if(!response.ok)throw new Error('Message alerts could not be refreshed.');
+      const data=await response.json();
+      for(const reply of data.replies){
+        const details=[reply.subject,reply.message].filter(Boolean).join(': ');
+        window.AjiraMessageAlerts?.notify('New reply from AJira Admin',details,'member_messages.php#conversation-'+reply.conversation_id);
+      }
+      replyCursor=Number(data.next_reply_id)||replyCursor;
+      status.textContent='Live message alerts active';
+      status.style.color='var(--sage)';
+    }catch(error){
+      console.error(error);
+      status.textContent='Message alerts interrupted — retrying';
+      status.style.color='var(--red)';
+    }finally{
+      polling=false;
+    }
+  };
+  window.setInterval(poll,6000);
+})();
+</script>
 <?php include '_footer.php'; ?>

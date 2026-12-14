@@ -176,6 +176,104 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { el.style.opacity = '0'; el.style.transition = '.25s'; setTimeout(() => el.remove(), 250); }, 3200);
   };
 
+  /* MESSAGE ALERTS */
+  const alertToggle = document.getElementById('message-alert-toggle');
+  let messageAlertsEnabled = false;
+  let alertAudio = null;
+  const updateAlertToggle = () => {
+    if (!alertToggle) return;
+    alertToggle.textContent = messageAlertsEnabled ? 'Mute message alerts' : 'Enable message alerts';
+    alertToggle.setAttribute('aria-pressed', String(messageAlertsEnabled));
+  };
+  const unlockAlertAudio = async () => {
+    const AudioContextType = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextType) throw new Error('Audio is not supported by this browser.');
+    if (!alertAudio) alertAudio = new AudioContextType();
+    if (alertAudio.state === 'suspended') await alertAudio.resume();
+    if (alertAudio.state !== 'running') throw new Error('Audio playback is unavailable.');
+  };
+  const playMessageSound = () => {
+    if (!messageAlertsEnabled || !alertAudio || alertAudio.state !== 'running') return;
+    const oscillator = alertAudio.createOscillator();
+    const gain = alertAudio.createGain();
+    const start = alertAudio.currentTime;
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(880, start);
+    oscillator.frequency.exponentialRampToValueAtTime(660, start + .2);
+    gain.gain.setValueAtTime(.0001, start);
+    gain.gain.exponentialRampToValueAtTime(.12, start + .025);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + .32);
+    oscillator.connect(gain);
+    gain.connect(alertAudio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + .34);
+  };
+  alertToggle?.addEventListener('click', async () => {
+    if (messageAlertsEnabled) {
+      messageAlertsEnabled = false;
+      updateAlertToggle();
+      window.toast('Message sounds and desktop popups are muted.', 'info');
+      return;
+    }
+
+    messageAlertsEnabled = true;
+    updateAlertToggle();
+    let permissionRequest = null;
+    if ('Notification' in window && Notification.permission === 'default') {
+      try {
+        permissionRequest = Notification.requestPermission();
+      } catch (error) {
+        console.error(error);
+        window.toast('Browser notification permission could not be requested.', 'err');
+      }
+    }
+    try {
+      await unlockAlertAudio();
+      playMessageSound();
+    } catch (error) {
+      console.error(error);
+      window.toast('Sound could not be enabled. Browser popups may still work.', 'err');
+    }
+    if (permissionRequest) {
+      try {
+        await permissionRequest;
+      } catch (error) {
+        console.error(error);
+        window.toast('Browser notification permission could not be requested.', 'err');
+      }
+    }
+    window.toast('Message alerts enabled.', 'info');
+  });
+  document.addEventListener('pointerdown', () => {
+    if (messageAlertsEnabled && alertAudio?.state === 'suspended') {
+      alertAudio.resume().catch(error => {
+        console.error(error);
+        window.toast('Message sound playback was blocked by the browser.', 'err');
+      });
+    }
+  }, { passive: true });
+  window.AjiraMessageAlerts = {
+    notify(title, message, url) {
+      const preview = String(message).trim().slice(0, 120);
+      window.toast(`${title}: ${preview}${String(message).length > 120 ? '…' : ''}`, 'info');
+      if (!messageAlertsEnabled) return;
+      playMessageSound();
+      if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        const notification = new Notification(title, { body: preview });
+        notification.onclick = () => {
+          window.focus();
+          if (url) window.location.href = url;
+          notification.close();
+        };
+      } catch (error) {
+        console.error(error);
+        window.toast('The browser could not display a desktop notification.', 'err');
+      }
+    },
+  };
+  updateAlertToggle();
+
   /* CHATBOT */
   const Q = {
     join:        'To join, tap <a href="join.php" style="color:var(--gold-2);font-weight:700">Join Now</a> in the menu and complete the registration form. An admin will review and your membership will be aproved as soon as possible😊.',

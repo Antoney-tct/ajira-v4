@@ -278,15 +278,15 @@ include '_head.php';
     </div>
     <div class="home-testimonial-grid">
       <?php foreach([
-        ['"AJira changed my trajectory. Six months in, I was earning KES 15,000/month on Fiverr — still in second year."','James Kimani','BSc. IT, Year 3'],
-        ['"I presented at the Monthly Meetup and got three clients from the audience. The club opened real opportunities for me."','Amina Hassan','Diploma IT, Year 2'],
-        ['"Built my portfolio, learned SEO, closed my first contract in three weeks."','Peter Omondi','BCom, Year 2'],
-      ] as $i=>[$q,$n,$r]): ?>
+        ['"AJira changed my trajectory. Six months in, I was earning KES 15,000/month on Fiverr — still in second year."','James Kimani','BSc. IT, Year 3','photo-1500648767791-00dcc994a43e'],
+        ['"I presented at the Monthly Meetup and got three clients from the audience. The club opened real opportunities for me."','Amina Hassan','Diploma IT, Year 2','photo-1534528741775-53994a69daeb'],
+        ['"Built my portfolio, learned SEO, closed my first contract in three weeks."','Peter Omondi','BCom, Year 2','photo-1506794778202-cad84cf45f1d'],
+      ] as $i=>[$q,$n,$r,$photo]): ?>
       <article class="home-testimonial-card reveal" style="transition-delay:<?=$i*.08?>s">
         <div class="home-quote-mark" aria-hidden="true">“</div>
         <p><?=$q?></p>
         <div class="home-quote-author">
-          <span class="home-quote-avatar" aria-hidden="true"><?=e(strtoupper($n[0]))?></span>
+          <img class="home-quote-photo" src="https://images.unsplash.com/<?=e($photo)?>?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=80" alt="" loading="lazy">
           <div><strong><?=$n?></strong><span><?=$r?></span></div>
         </div>
       </article>

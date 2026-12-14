@@ -125,6 +125,8 @@ try{
           </div>
         </div>
         <?php if(isMember()): ?>
+        <a href="<?= $rootPath ?>member_group_chat.php" class="header-icon-link" aria-label="Group chat" title="Group chat"><i class="bi bi-chat-square-text"></i></a>
+        <a href="<?= $rootPath ?>member_ideas.php" class="header-icon-link" aria-label="Share an idea" title="Share an idea"><i class="bi bi-lightbulb"></i></a>
         <a href="<?= $rootPath ?>member_messages.php" class="header-icon-link" aria-label="View messages" title="My messages"><i class="bi bi-chat-dots"></i></a>
         <a href="<?= $rootPath ?>member_profile.php" class="btn-nav-cta"><i class="bi bi-person-circle"></i> My Profile</a>
         <?php else: ?>
@@ -157,6 +159,8 @@ try{
     <div class="drawer-cta">
       <?php if(isMember()): ?>
       <a href="<?= $rootPath ?>notifications.php" class="btn btn-outline btn-full" aria-label="Notifications<?php if($notificationCount): ?> (<?=$notificationCount>99?'99+':$notificationCount?>)<?php endif; ?>" title="Notifications"><i class="bi bi-bell"></i> Notifications<?php if($notificationCount): ?> (<?=$notificationCount>99?'99+':$notificationCount?>)<?php endif; ?></a>
+      <a href="<?= $rootPath ?>member_group_chat.php" class="btn btn-outline btn-full"><i class="bi bi-chat-square-text"></i> Group chat</a>
+      <a href="<?= $rootPath ?>member_ideas.php" class="btn btn-outline btn-full"><i class="bi bi-lightbulb"></i> Share an idea</a>
       <a href="<?= $rootPath ?>member_messages.php" class="btn btn-outline btn-full"><i class="bi bi-chat-dots"></i> My messages</a>
       <a href="<?= $rootPath ?>member_profile.php" class="btn btn-outline btn-full" aria-label="My Profile" title="My Profile"><i class="bi bi-person-circle"></i> My Profile</a>
       <?php else: ?>
