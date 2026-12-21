@@ -86,7 +86,7 @@ try{
 <?php if(!isMember()): ?>
 <div id="topbar">
   <span class="tb-dot"></span>
-  <a href="<?= $rootPath ?>join.php">Join us →</a>
+  <a href="<?= $rootPath ?>join.php#reg-form">Join us →</a>
 </div>
 <?php endif; ?>
 
@@ -130,7 +130,7 @@ try{
         <a href="<?= $rootPath ?>member_messages.php" class="header-icon-link" aria-label="View messages" title="My messages"><i class="bi bi-chat-dots"></i></a>
         <a href="<?= $rootPath ?>member_profile.php" class="btn-nav-cta"><i class="bi bi-person-circle"></i> My Profile</a>
         <?php else: ?>
-        <a href="<?= $rootPath ?>join.php" class="btn-nav-cta">Join Now</a>
+        <a href="<?= $rootPath ?>join.php#reg-form" class="btn-nav-cta">Join Now</a>
         <a href="<?= $rootPath ?>member_login.php" class="btn-nav-cta btn-nav-login">Login</a>
         <?php endif; ?>
       </div>

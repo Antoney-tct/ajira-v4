@@ -4,19 +4,19 @@ $campuses=[
   'Ruiru (TRC)' => [
     ['Antoney Ouko','Chairperson','BBIT Year 1','Photos/Antoney.jpeg','Full-stack developer and club chair. Built the club\'s digital systems with M-Pesa integration. Leading the revival since mid-2026.'],
     ['Lencia Otieno','Vice Chairperson','BSc. IT Year 2','Photos/lencia.jpg','Coordinates club programmes and member welfare. Specialist in UI/UX design.'],
-    ['Branol Joseph','Secretary','Diploma IT Year 2','Photos/branol.jpeg','Manages records, correspondence, and the Helptivo attendance system.'],
+    ['Brian mutuku','Secretary','Diploma IT Year 2','Photos/branol.jpeg','Manages records, correspondence, and the Helptivo attendance system.'],
     ['Beatrice Wanjiru','Treasurer','BCom Year 3','Photos/Beatrice.jpeg','Handles all financial matters — fees, budgets, and university reporting.'],
     ['Dorcas Wanjama','PR & Comms','Diploma Business IT','Photos/Dorcas.jpeg','Runs social media presence, event promotions, and external communications.'],
   ],
   'Mangu Campus' => [
     ['Mangu Chairperson','Chairperson','Course and year to be updated','','Add the Mangu campus chairperson’s bio here.',true,'photo-1500648767791-00dcc994a43e'],
     ['Mangu Vice Chairperson','Vice Chairperson','Course and year to be updated','','Add the Mangu campus vice chairperson’s bio here.',true,'photo-1534528741775-53994a69daeb'],
-    ['Mangu Secretary','Secretary','Course and year to be updated','','Add the Mangu campus secretary’s bio here.',true,'photo-1506794778202-cad84cf45f1d'],
+    ['Stacy kendi','Secretary','Course and year to be updated','','Add the Mangu campus secretary’s bio here.',true,'photo-1506794778202-cad84cf45f1d'],
     ['Mangu Treasurer','Treasurer','Course and year to be updated','','Add the Mangu campus treasurer’s bio here.',true,'photo-1531123897727-8f129e1688ce'],
-    ['Mangu PR & Comms','PR & Comms','Course and year to be updated','','Add the Mangu campus communications lead’s bio here.',true,'photo-1507003211169-0a1dd7228f2d'],
+    ['Samuel ','PR & Comms','Course and year to be updated','','Add the Mangu campus communications lead’s bio here.',true,'photo-1507003211169-0a1dd7228f2d'],
   ],
 ];
-$patron=['Mr Evans Lagat','Club Patron','Patron details to be updated',' confirmed patron’s, department, and bio here.','photo-1560250097-0b93528c311a'];
+$patron=['Mr Evans Lagat','Club Patron','Patron details to be updated','  patron’s, department, (short bio).','photo-1560250097-0b93528c311a'];
 function teamInitials(string $name):string{
   $parts=preg_split('/\s+/',trim($name));
   return strtoupper(substr($parts[0]??'',0,1).substr($parts[count($parts)-1]??'',0,1));

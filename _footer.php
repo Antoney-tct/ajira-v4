@@ -52,7 +52,7 @@
           <li><a href="<?= $rootPath ?>contact.php"><i class="bi bi-clock"></i> Mon–Fri 8AM – 6PM</a></li>
         </ul>
         <div style="margin-top:1.5rem">
-          <a href="<?= $rootPath ?>join.php" class="btn btn-gold btn-sm"><i class="bi bi-lightning-charge-fill"></i> Join Now</a>
+          <a href="<?= $rootPath ?>join.php#reg-form" class="btn btn-gold btn-sm"><i class="bi bi-lightning-charge-fill"></i> Join Now</a>
         </div>
       </div>
     </div>

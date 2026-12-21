@@ -276,14 +276,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* CHATBOT */
   const Q = {
-    join:        'To join, tap <a href="join.php" style="color:var(--gold-2);font-weight:700">Join Now</a> in the menu and complete the registration form. An admin will review and your membership will be aproved as soon as possible😊.',
+    join:        'To join, tap <a href="join.php#reg-form" style="color:var(--gold-2);font-weight:700">Join Now</a> in the menu and complete the registration form. An admin will review and your membership will be aproved as soon as possible😊.',
     meetings: 'The club is always having meetings every Thursdays virtually(online) at 8 to 9 PM.',
     projects: 'We have a number of projects that members can work on. Check the <a href="projects.php" style="color:var(--gold-2);font-weight:700">Projects page</a> for the full list.',
     pay:         'Membership registration is handled by the club administrator. Complete the Join form and contact the admin if you have questions.',
+    club:        'Ajira club is a student club under the Ajira Digital Program by the government of kenya. It trains youth and students on online work skills so they can earn money online.',
     partnerships: 'We partner with local and international in doing various projects and events. Check the <a href="partnerships.php" style="color:var(--gold-2);font-weight:700">Partnerships page</a> for the full list.',
     history:     'The club was founded in 2020 by a group of students at Zetech University. Since then, we have grown to over 500 members and have hosted numerous events and workshops have a broader of us in our about page <a href="about.php" style="color:var(--gold-2);font-weight:700">About Us</a>.',
-    events:      'We run free workshops, bootcamps and meetups every semester. Check the <a href="events.php" style="color:var(--gold-2);font-weight:700">Events page</a> for the full schedule. WhatsApp group gets notices first.',
-    skills:      'We teach <strong>Web Development, Virtual assistance, Graphic Design, Digital Marketing, Content Creation, Data Annotation , Data Analysis ,Claud computing </strong> and <strong>Freelancing</strong>. Everything is hands-on — you build real projects.',
+    events:      'We run free workshops, bootcamps and meetups every semester++. Check the <a href="events.php" style="color:var(--gold-2);font-weight:700">Events page</a> for the full schedule. WhatsApp group gets notices first.',
+    skills:      'We teach <strong>Web Development, Virtual assistance, Graphic Design, Digital Marketing, Content writting, Data Annotation , Data Analysis ,Claud computing and how to get clients on platforms such as upwork and fiverr </strong> and <strong>Freelancing</strong>. Everything is hands-on — you build real projects.',
     freelancing: 'We coach you to land clients on <strong>Upwork, Fiverr, and local platforms</strong>. Many members earn from freelancing while still on campus.',
     cert:        'Yes! You earn a certificate for every training  you complete — real value for your CV, LinkedIn and your career development.',
     team:        'The club is led by <strong>Antoney Ouko</strong> (Chairperson). Meet the full exec on the <a href="team.php" style="color:var(--gold-2);font-weight:700">Team page</a>.',
@@ -298,18 +299,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = m.toLowerCase();
     if (/^(hi|hey|hello|hii|habari|sasa|sup|how are you)\b/i.test(t)) return Q.hello;
     if (/thank|asante/i.test(t))          return Q.thanks;
+    if (/what is ajira|what is the club all about|what is ajira club|about ajira|ajira ni nini/i.test(t)) return Q.club;
     if (/meet| meeting/i.test(t))        return Q.meetings;
     if (/join|register|signup|sign up/i.test(t)) return Q.join;
-    if (/history|about|founder|who/i.test(t)) return Q.history;
+    if (/history|about|founder|who started/i.test(t)) return Q.history;
     if (/projects/i.test(t)) return Q.projects;
     if (/partnerships/i.test(t)) return Q.partnerships;
     if (/pay|mpesa|m-pesa|till|paybill|cost|price|fee|ksh|kes|100|50|bei/i.test(t)) return Q.pay;
     if (/event|workshop|bootcamp|meetup|session|training|calendar/i.test(t)) return Q.events;
     if (/skill|learn|teach|course|web|design|market|content|code/i.test(t)) return Q.skills;
-    if (/freelan|client|fiverr|upwork|earn|income|money|pesa/i.test(t))     return Q.freelancing;
-    if (/cert|certif|badge/i.test(t))     return Q.cert;
+    if (/freelance|client|fiverr|upwork|earn|income|money|pesa/i.test(t))     return Q.freelancing;
+    if (/cert|certificates|badge/i.test(t))     return Q.cert;
     if (/team|chair|exec|leader|antoney/i.test(t)) return Q.team;
     if (/contact|reach|email|whatsapp|phone|call/i.test(t)) return Q.contact;
+     
     if (/where|location|campus|ruiru|Mangu|zetech|place/i.test(t)) return Q.location;
     return Q.default;
   }
@@ -317,6 +320,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('cb-btn'), box = document.getElementById('cb-box');
   const msgs = document.getElementById('cb-msgs'), inp = document.getElementById('cb-inp'), snd = document.getElementById('cb-snd'), cx = document.getElementById('cb-x');
   let open = false;
+  let chatAudio = null;
+
+  const playChatSound = isReply => {
+    const AudioContextType = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextType) return;
+    try {
+      if (!chatAudio) chatAudio = new AudioContextType();
+      const play = () => {
+        if (chatAudio.state !== 'running') return;
+        const oscillator = chatAudio.createOscillator();
+        const gain = chatAudio.createGain();
+        const start = chatAudio.currentTime;
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(isReply ? 740 : 520, start);
+        oscillator.frequency.exponentialRampToValueAtTime(isReply ? 520 : 740, start + .16);
+        gain.gain.setValueAtTime(.0001, start);
+        gain.gain.exponentialRampToValueAtTime(.08, start + .02);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + .24);
+        oscillator.connect(gain);
+        gain.connect(chatAudio.destination);
+        oscillator.start(start);
+        oscillator.stop(start + .26);
+      };
+      if (chatAudio.state === 'suspended') {
+        chatAudio.resume().then(play).catch(error => console.error(error));
+      } else {
+        play();
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const addMsg = (text, who) => {
     const el = document.createElement('div'); el.className = `cb-msg ${who}`; el.innerHTML = text;
@@ -324,17 +359,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const typing = () => { const t = document.createElement('div'); t.className = 'cb-typing'; t.id = 'cb-typ'; t.innerHTML = '<span></span><span></span><span></span>'; msgs?.appendChild(t); if (msgs) msgs.scrollTop = msgs.scrollHeight; };
   const rmTyp  = () => document.getElementById('cb-typ')?.remove();
-  const reply  = m => { typing(); setTimeout(() => { rmTyp(); addMsg(match(m), 'bot'); }, 800 + Math.random() * 400); };
+  const reply  = m => { typing(); setTimeout(() => { rmTyp(); addMsg(match(m), 'bot'); playChatSound(true); }, 800 + Math.random() * 400); };
 
   btn?.addEventListener('click', () => {
     open = !open; box?.classList.toggle('open', open); btn.querySelector('.dot')?.remove();
     if (open && msgs && !msgs.children.length) setTimeout(() => addMsg(Q.hello, 'bot'), 350);
   });
   cx?.addEventListener('click', () => { open = false; box?.classList.remove('open'); });
-  const send = () => { const v = inp?.value.trim(); if (!v) return; addMsg(v, 'usr'); inp.value = ''; reply(v); };
+  const send = () => { const v = inp?.value.trim(); if (!v) return; addMsg(v, 'usr'); playChatSound(false); inp.value = ''; reply(v); };
   snd?.addEventListener('click', send);
   inp?.addEventListener('keydown', e => e.key === 'Enter' && send());
-  document.querySelectorAll('.cb-q').forEach(q => q.addEventListener('click', () => { addMsg(q.textContent, 'usr'); reply(q.textContent); }));
+  document.querySelectorAll('.cb-q').forEach(q => q.addEventListener('click', () => { addMsg(q.textContent, 'usr'); playChatSound(false); reply(q.textContent); }));
 
   /* PHONE FORMAT */
   document.querySelectorAll('input[name="phone"]').forEach(i => i.addEventListener('input', function () {

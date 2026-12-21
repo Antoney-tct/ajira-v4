@@ -24,10 +24,10 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
         $memberLookup=db()->prepare('SELECT id FROM members WHERE reg_number=? LIMIT 1'); $memberLookup->execute([$rn]);
         $memberId=(int)$memberLookup->fetchColumn();
         $_SESSION['member_id']=$memberId;
-        memberNotification($memberId,'Registration received','Your account has been submitted for admin review. You will be notified when your membership is activated.');
+        memberNotification($memberId,'Registration received','Your account has been submitted for admin review. You will be notified when your membership is verified😊.');
         $success=true;
       }
-    }catch(Throwable $e){ error_log($e->getMessage()); $errors[]='Something went wrong. Please try again.'; }
+    }catch(Throwable $e){ error_log($e->getMessage()); $errors[]='Oops!😯 Something went wrong. Please try again.'; }
   }
 }
 $pageTitle='Join the Club'; include '_head.php';
@@ -91,7 +91,7 @@ $pageTitle='Join the Club'; include '_head.php';
     </div>
     <?php endif; ?>
 
-    <form method="POST" novalidate>
+    <form method="POST" novalidate id="reg-form">
       <input type="hidden" name="member_type" id="mtField" value="<?=e($fd['mt']??'new')?>">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem">
         <div style="grid-column:1/-1"><label class="f-label">Full Name *</label><input type="text" name="full_name" class="f-input" placeholder="Jane Wanjiku Kamau" value="<?=e($fd['fn']??'')?>" required></div>
