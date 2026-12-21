@@ -13,7 +13,7 @@ $campuses=[
     ['Mangu Vice Chairperson','Vice Chairperson','Course and year to be updated','','Add the Mangu campus vice chairperson’s bio here.',true,'photo-1534528741775-53994a69daeb'],
     ['Stacy kendi','Secretary','Course and year to be updated','','Add the Mangu campus secretary’s bio here.',true,'photo-1506794778202-cad84cf45f1d'],
     ['Mangu Treasurer','Treasurer','Course and year to be updated','','Add the Mangu campus treasurer’s bio here.',true,'photo-1531123897727-8f129e1688ce'],
-    ['Samuel ','PR & Comms','Course and year to be updated','','Add the Mangu campus communications lead’s bio here.',true,'photo-1507003211169-0a1dd7228f2d'],
+    ['Samuel Elijah ','PR & Comms','Course and year to be updated','','Add the Mangu campus communications lead’s bio here.',true,'photo-1507003211169-0a1dd7228f2d'],
   ],
 ];
 $patron=['Mr Evans Lagat','Club Patron','Patron details to be updated','  patron’s, department, (short bio).','photo-1560250097-0b93528c311a'];

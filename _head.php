@@ -69,7 +69,7 @@ try{
   <div class="cb-msgs" id="cb-msgs"></div>
   <div class="cb-quick">
     <button class="cb-q">How to join?</button>
-    <button class="cb-q">How to join?</button>
+    <button class="cb-q">What is Ajira?</button>
     <button class="cb-q">Events?</button>
     <button class="cb-q">Skills taught?</button>
   </div>

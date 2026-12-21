@@ -33,21 +33,18 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 $pageTitle='Join the Club'; include '_head.php';
 ?>
 
-<div class="page-hero">
-  <div class="wrap page-hero-inner">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.php"><i class="bi bi-house-door-fill" aria-hidden="true"></i>Home</a></li><li class="breadcrumb-separator" aria-hidden="true"><i class="bi bi-chevron-right"></i></li><li aria-current="page">Join</li></ol></nav>
-    <div class="pg-label"><i class="bi bi-lightning-charge-fill"></i> Membership</div>
-    <h1>Join <em>AJira Digital</em></h1>
-    <p>Complete the form and submit your membership registration for admin review.</p>
-  </div>
-</div>
-
 <section class="join-page">
   <div class="wrap">
+    <header class="join-intro">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.php"><i class="bi bi-house-door-fill" aria-hidden="true"></i>Home</a></li><li class="breadcrumb-separator" aria-hidden="true"><i class="bi bi-chevron-right"></i></li><li aria-current="page">Join</li></ol></nav>
+      <div class="pg-label"><i class="bi bi-lightning-charge-fill"></i> Membership registration</div>
+      <h1>Make room for <em>what’s next.</em></h1>
+      <p>Join a community turning digital skills into real opportunities. Create your member profile to get started.</p>
+    </header>
 
   <?php if($success): ?>
   <!-- SUCCESS STATE -->
-  <div style="max-width:520px;margin:0 auto">
+  <div class="join-success">
     <div style="text-align:center;margin-bottom:2rem">
       <div style="width:72px;height:72px;border-radius:50%;background:var(--warm-grey);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.25rem">✅</div>
       <div style="font-family:var(--font-display);font-size:1.75rem;font-weight:300;color:var(--ink);margin-bottom:.5rem">Registration submitted.</div>
@@ -72,28 +69,39 @@ $pageTitle='Join the Club'; include '_head.php';
   <?php else: ?>
   <!-- FORM -->
 
-  <!-- Benefits checklist -->
-  <div style="margin-bottom:2rem;display:flex;flex-direction:column;gap:.45rem">
-    <?php foreach(['Free workshops every semester','Freelancing coaching — first client guaranteed','AJira certificates for CV and LinkedIn','Access to 120+ member network','Priority event access'] as $b): ?>
-    <div style="display:flex;align-items:center;gap:.65rem;font-size:.84rem;color:var(--body)">
-      <i class="bi bi-check2" style="color:var(--gold);font-size:.95rem;flex-shrink:0"></i><?=$b?>
-    </div>
-    <?php endforeach; ?>
-  </div>
+  <div class="join-layout">
+    <aside class="join-benefits">
+      <div class="join-benefits-label"><i class="bi bi-stars"></i> Your next chapter</div>
+      <h2>More than a membership.</h2>
+      <p>Learn alongside people building practical skills, projects and a future in the digital economy.</p>
+      <div class="join-benefit-list">
+        <?php foreach(['Free workshops every semester','Freelancing coaching — first client guaranteed','AJira certificates for CV and LinkedIn','Access to 120+ member network','Priority event access'] as $b): ?>
+        <div class="join-benefit"><i class="bi bi-check2-circle" aria-hidden="true"></i><span><?=$b?></span></div>
+        <?php endforeach; ?>
+      </div>
+      <div class="join-benefits-foot"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Student-led. Opportunity-focused. Built for your next step.</span></div>
+    </aside>
 
   <!-- Registration form -->
-  <div class="card reveal join-form-card" style="padding:1.75rem">
-    <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:300;color:var(--ink);margin-bottom:1.5rem">Register now</div>
+  <div class="card reveal join-form-card">
+    <div class="join-form-heading">
+      <div>
+        <div class="join-form-kicker">Step 1 <span>of 1</span></div>
+        <h2>Let’s get you started</h2>
+        <p>Fill in your details to submit your membership for review.</p>
+      </div>
+      <span class="join-form-icon" aria-hidden="true"><i class="bi bi-person-vcard"></i></span>
+    </div>
 
     <?php if(!empty($errors)): ?>
-    <div style="background:rgba(192,57,43,.05);border:1px solid rgba(192,57,43,.15);border-radius:var(--r);padding:.8rem 1rem;margin-bottom:1.25rem">
+    <div class="join-form-errors" role="alert">
       <?php foreach($errors as $err): ?><div style="color:var(--red);font-size:.84rem;font-weight:600;margin-bottom:.2rem"><?=e($err)?></div><?php endforeach; ?>
     </div>
     <?php endif; ?>
 
     <form method="POST" novalidate id="reg-form">
       <input type="hidden" name="member_type" id="mtField" value="<?=e($fd['mt']??'new')?>">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem">
+      <div class="join-form-fields">
         <div style="grid-column:1/-1"><label class="f-label">Full Name *</label><input type="text" name="full_name" class="f-input" placeholder="Jane Wanjiku Kamau" value="<?=e($fd['fn']??'')?>" required></div>
         <div><label class="f-label">Reg Number *</label><input type="text" name="reg_number" class="f-input" placeholder="BCT/2021/003" value="<?=e($fd['rn']??'')?>" style="text-transform:uppercase" required></div>
         <div><label class="f-label">Phone *</label><input type="tel" name="phone" class="f-input" placeholder="07XX XXX XXX" value="<?=e($fd['ph']??'')?>" required></div>
@@ -102,9 +110,10 @@ $pageTitle='Join the Club'; include '_head.php';
         <div style="grid-column:1/-1"><label class="f-label">Create Password *</label><input type="password" name="password" class="f-input" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></div>
       </div>
 
-      <button type="submit" class="btn btn-forest btn-full" style="padding:.85rem">Submit Registration</button>
+      <button type="submit" class="btn btn-forest btn-full join-submit">Submit Registration <i class="bi bi-arrow-right"></i></button>
     </form>
-    <p style="text-align:center;color:var(--dim);font-size:.74rem;margin-top:.9rem"><i class="bi bi-shield-check" style="color:var(--gold)"></i> Official Zetech University Club · Your data is safe</p>
+    <p class="join-form-foot"><i class="bi bi-shield-check" aria-hidden="true"></i> Official Zetech University Club · Your data is safe</p>
+  </div>
   </div>
   <?php endif; ?>
   </div>
