@@ -57,19 +57,19 @@ try{
 <div id="lb"><button id="lb-close" aria-label="Close"><i class="bi bi-x-lg"></i></button><img id="lb-img" src="" alt=""></div>
 
 <!-- CHATBOT -->
-<button id="cb-btn" aria-label="Chat with Ajira Bot"><i class="bi bi-chat-text-fill"></i><span class="dot"></span></button>
-<div id="cb-box">
+<button id="cb-btn" aria-label="Chat with Ajira Bot" aria-controls="cb-box" aria-expanded="false"><i class="bi bi-chat-text-fill"></i><span class="dot"></span></button>
+<div id="cb-box" aria-hidden="true">
   <div class="cb-head">
     <div class="cb-head-l">
       <div class="cb-av">🤖</div>
-      <div><div class="cb-name">Ajira Bot</div><div class="cb-status">Online now</div></div>
+      <div><div class="cb-name">Ajira club assistant</div><div class="cb-status" id="cb-context-status">Here to help</div></div>
     </div>
     <button class="cb-x" id="cb-x" aria-label="Close"><i class="bi bi-x-lg"></i></button>
   </div>
-  <div class="cb-msgs" id="cb-msgs"></div>
-  <div class="cb-quick">
+  <div class="cb-msgs" id="cb-msgs" aria-live="polite" aria-relevant="additions"></div>
+  <div class="cb-quick" aria-label="Suggested questions">
     <button class="cb-q">How to join?</button>
-    <button class="cb-q">What is Ajira?</button>
+    <button class="cb-q">What is Ajira club?</button>
     <button class="cb-q">Events?</button>
     <button class="cb-q">Skills taught?</button>
   </div>
@@ -144,17 +144,21 @@ try{
   <div class="drawer-bg"></div>
   <div class="drawer-panel">
     <div class="drawer-head">
-      <a href="<?= $rootPath ?>index.php" class="nav-logo" aria-label="AJira Digital Club home"><img class="drawer-logo-image" src="<?= $rootPath ?>assets/images/ajira-icon-only.svg" alt="AJira Digital Club"></a>
+      <a href="<?= $rootPath ?>index.php" class="drawer-brand" aria-label="AJira Digital Club home">
+        <img class="drawer-logo-image" src="<?= $rootPath ?>assets/images/ajira-icon-only.svg" alt="">
+        <span class="drawer-brand-copy"><strong>AJIRA</strong><small>Digital Club · Zetech</small></span>
+      </a>
       <button class="drawer-x" id="drwX" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
     </div>
+    <div class="drawer-nav-heading"><span>Explore</span><span>Navigate your next step</span></div>
     <nav class="drawer-nav">
-      <a href="<?= $rootPath ?>index.php" aria-label="Home" title="Home"><i class="bi bi-house"></i> Home</a>
-      <a href="<?= $rootPath ?>about.php" aria-label="About Us" title="About Us"><i class="bi bi-info-circle"></i> About Us</a>
-      <a href="<?= $rootPath ?>team.php" aria-label="Our Team" title="Our Team"><i class="bi bi-people"></i> Our Team</a>
-      <a href="<?= $rootPath ?>events.php" aria-label="Events" title="Events"><i class="bi bi-calendar-event"></i> Events</a>
-      <a href="<?= $rootPath ?>projects.php" aria-label="Projects" title="Projects"><i class="bi bi-kanban"></i> Projects</a>
-      <a href="<?= $rootPath ?>gallery.php" aria-label="Gallery" title="Gallery"><i class="bi bi-images"></i> Gallery</a>
-      <a href="<?= $rootPath ?>contact.php" aria-label="Contact" title="Contact"><i class="bi bi-chat-dots"></i> Contact</a>
+      <a href="<?= $rootPath ?>index.php" aria-label="Home" title="Home"><i class="bi bi-house"></i><span>Home</span><i class="bi bi-arrow-up-right drawer-link-arrow" aria-hidden="true"></i></a>
+      <a href="<?= $rootPath ?>about.php" aria-label="About Us" title="About Us"><i class="bi bi-info-circle"></i><span>About Us</span><i class="bi bi-arrow-up-right drawer-link-arrow" aria-hidden="true"></i></a>
+      <a href="<?= $rootPath ?>team.php" aria-label="Our Team" title="Our Team"><i class="bi bi-people"></i><span>Our Team</span><i class="bi bi-arrow-up-right drawer-link-arrow" aria-hidden="true"></i></a>
+      <a href="<?= $rootPath ?>events.php" aria-label="Events" title="Events"><i class="bi bi-calendar-event"></i><span>Events</span><i class="bi bi-arrow-up-right drawer-link-arrow" aria-hidden="true"></i></a>
+      <a href="<?= $rootPath ?>projects.php" aria-label="Projects" title="Projects"><i class="bi bi-kanban"></i><span>Projects</span><i class="bi bi-arrow-up-right drawer-link-arrow" aria-hidden="true"></i></a>
+      <a href="<?= $rootPath ?>gallery.php" aria-label="Gallery" title="Gallery"><i class="bi bi-images"></i><span>Gallery</span><i class="bi bi-arrow-up-right drawer-link-arrow" aria-hidden="true"></i></a>
+      <a href="<?= $rootPath ?>contact.php" aria-label="Contact" title="Contact"><i class="bi bi-chat-dots"></i><span>Contact</span><i class="bi bi-arrow-up-right drawer-link-arrow" aria-hidden="true"></i></a>
     </nav>
     <div class="drawer-cta">
       <?php if(isMember()): ?>
@@ -162,12 +166,13 @@ try{
       <a href="<?= $rootPath ?>member_group_chat.php" class="btn btn-outline btn-full"><i class="bi bi-chat-square-text"></i> Group chat</a>
       <a href="<?= $rootPath ?>member_ideas.php" class="btn btn-outline btn-full"><i class="bi bi-lightbulb"></i> Share an idea</a>
       <a href="<?= $rootPath ?>member_messages.php" class="btn btn-outline btn-full"><i class="bi bi-chat-dots"></i> My messages</a>
-      <a href="<?= $rootPath ?>member_profile.php" class="btn btn-outline btn-full" aria-label="My Profile" title="My Profile"><i class="bi bi-person-circle"></i> My Profile</a>
+      <a href="<?= $rootPath ?>member_profile.php" class="btn btn-forest btn-full btn-lg drawer-primary-action" aria-label="My Profile" title="My Profile"><i class="bi bi-person-circle"></i> My Profile</a>
       <?php else: ?>
       <a href="<?= $rootPath ?>notifications.php" class="btn btn-outline btn-full" aria-label="Notifications<?php if($notificationCount): ?> (<?=$notificationCount>99?'99+':$notificationCount?>)<?php endif; ?>" title="Notifications"><i class="bi bi-bell"></i> Notifications<?php if($notificationCount): ?> (<?=$notificationCount>99?'99+':$notificationCount?>)<?php endif; ?></a>
-      <a href="<?= $rootPath ?>join.php" class="btn btn-forest btn-full btn-lg" aria-label="Join Now" title="Join Now"><i class="bi bi-lightning-charge-fill"></i> Join Now</a>
+      <a href="<?= $rootPath ?>join.php" class="btn btn-forest btn-full btn-lg drawer-primary-action" aria-label="Join Now" title="Join Now"><i class="bi bi-lightning-charge-fill"></i> Join Now</a>
       <a href="<?= $rootPath ?>member_login.php" class="btn btn-outline btn-full" aria-label="Login" title="Login"><i class="bi bi-person-circle"></i> Login</a>
       <?php endif; ?>
     </div>
+    <div class="drawer-foot">AJIRA DIGITAL CLUB <span>·</span> ZETECH UNIVERSITY</div>
   </div>
 </div>

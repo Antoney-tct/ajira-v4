@@ -30,6 +30,7 @@
           <li><a href="<?= $rootPath ?>about.php"><i class="bi bi-info-circle"></i> About Us</a></li>
           <li><a href="<?= $rootPath ?>team.php"><i class="bi bi-people"></i> Our Team</a></li>
           <li><a href="<?= $rootPath ?>events.php"><i class="bi bi-calendar-event"></i> Events</a></li>
+          <li><a href="<?= $rootPath ?>index.php#skills"><i class="bi bi-mortarboard"></i> Skill Tracks</a></li>
           <li><a href="<?= $rootPath ?>projects.php"><i class="bi bi-kanban"></i> Projects</a></li>
           <li><a href="<?= $rootPath ?>gallery.php"><i class="bi bi-images"></i> Gallery</a></li>
         </ul>

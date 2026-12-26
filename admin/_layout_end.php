@@ -2,7 +2,7 @@
 </main>
 </div>
 
-<?php $mobileMoreActive=in_array($pg,['notif','lib','set','ideas'],true)||basename($_SERVER['PHP_SELF'])==='export.php'; ?>
+<?php $mobileMoreActive=in_array($pg,['notif','lib','set','ideas','team','projects','skills'],true)||basename($_SERVER['PHP_SELF'])==='export.php'; ?>
 <nav class="mobile-nav" aria-label="Admin navigation">
   <a href="index.php" class="<?=$pg==='dash'?'on':''?>" <?=$pg==='dash'?'aria-current="page"':''?>><i class="bi bi-speedometer2"></i><span>Home</span></a>
   <a href="members.php" class="<?=$pg==='mem'?'on':''?>" <?=$pg==='mem'?'aria-current="page"':''?>><i class="bi bi-people"></i><span>Members</span></a>
@@ -14,6 +14,9 @@
     </button>
     <div class="mobile-more" id="mobileMore" hidden>
       <div class="mobile-more-user">Signed in as <?=e($_SESSION['admin_user']??'admin')?></div>
+      <a href="skill-interests.php" class="<?=$pg==='skills'?'on':''?>" <?=$pg==='skills'?'aria-current="page"':''?>><i class="bi bi-mortarboard"></i>Skill Interests</a>
+      <a href="team.php" class="<?=$pg==='team'?'on':''?>" <?=$pg==='team'?'aria-current="page"':''?>><i class="bi bi-person-vcard"></i>Team Page</a>
+      <a href="projects.php" class="<?=$pg==='projects'?'on':''?>" <?=$pg==='projects'?'aria-current="page"':''?>><i class="bi bi-kanban"></i>Projects</a>
       <a href="notifications.php" class="<?=$pg==='notif'?'on':''?>" <?=$pg==='notif'?'aria-current="page"':''?>><i class="bi bi-bell"></i>Notifications</a>
       <a href="library.php" class="<?=$pg==='lib'?'on':''?>" <?=$pg==='lib'?'aria-current="page"':''?>><i class="bi bi-folder2-open"></i>File Library</a>
       <a href="ideas.php" class="<?=$pg==='ideas'?'on':''?>" <?=$pg==='ideas'?'aria-current="page"':''?>><i class="bi bi-lightbulb"></i>Member Ideas</a>

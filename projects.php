@@ -1,7 +1,27 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/config/bootstrap.php';
-$projects=require __DIR__.'/config/project-showcase.php';
+
+$slugForTitle=static function(string $title):string{
+  $ascii=function_exists('iconv')?iconv('UTF-8','ASCII//TRANSLIT//IGNORE',$title):$title;
+  $slug=strtolower(trim(preg_replace('/[^a-z0-9]+/i','-',is_string($ascii)?$ascii:$title)??'','-'));
+  return $slug!==''?$slug:'project';
+};
+try{
+  $projects=db()->query('SELECT title,slug,type,description,tools,image,status FROM projects WHERE is_published=1 ORDER BY sort_order,id')->fetchAll();
+}catch(Throwable $error){
+  error_log('Public projects: unable to load project records: '.$error->getMessage());
+  $projects=require __DIR__.'/config/project-showcase.php';
+}
+foreach($projects as &$project){
+  $project['slug']=(string)($project['slug']??$slugForTitle((string)$project['title']));
+  $project['type']=(string)($project['type']??'Project');
+  $project['status']=(string)($project['status']??'In progress');
+  $project['description']=(string)($project['description']??'');
+  $project['tools']=(string)($project['tools']??'');
+  $project['image']=(string)($project['image']??'');
+}
+unset($project);
 $projectTypes=array_values(array_unique(array_column($projects,'type')));
 $projectStatuses=array_values(array_unique(array_column($projects,'status')));
 sort($projectTypes,SORT_NATURAL|SORT_FLAG_CASE);
@@ -10,7 +30,6 @@ $pageTitle='Projects'; include '_head.php';
 ?>
 <div class="page-hero">
   <div class="wrap page-hero-inner">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.php"><i class="bi bi-house-door-fill" aria-hidden="true"></i>Home</a></li><li class="breadcrumb-separator" aria-hidden="true"><i class="bi bi-chevron-right"></i></li><li aria-current="page">Projects</li></ol></nav>
     <div class="pg-label"><i class="bi bi-kanban"></i> Work by the club</div>
     <h1>Ideas into <em>projects</em></h1>
     <p>Explore the ideas, collaborations, and community work our members are bringing to life.</p>
@@ -73,26 +92,20 @@ $pageTitle='Projects'; include '_head.php';
           <div class="project-card-body">
             <h3><?=e($project['title'])?></h3>
             <p><?=e($project['description'])?></p>
+            <?php if($project['tools']!==''): ?>
             <div class="project-tools"><i class="bi bi-tools" aria-hidden="true"></i><span><?=e($project['tools'])?></span></div>
-            <button class="project-detail-trigger"
-              type="button"
-              aria-haspopup="dialog"
-              data-project-title="<?=e($project['title'])?>"
-              data-project-type="<?=e($project['type'])?>"
-              data-project-status="<?=e($project['status'])?>"
-              data-project-description="<?=e($project['description'])?>"
-              data-project-tools="<?=e($project['tools'])?>"
-              data-project-image="<?=e($project['image'])?>">
+            <?php endif; ?>
+            <a class="project-detail-trigger" href="project.php?slug=<?=rawurlencode($project['slug'])?>">
               Explore project <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </button>
+            </a>
           </div>
         </article>
         <?php endforeach; ?>
       </div>
-      <div class="project-empty" id="project-empty" hidden>
+      <div class="project-empty" id="project-empty" <?=$projects?'hidden':''?>>
         <i class="bi bi-search" aria-hidden="true"></i>
-        <h3>No matching projects</h3>
-        <p>Try another search or clear the selected filters.</p>
+        <h3><?=$projects?'No matching projects':'No projects published yet'?></h3>
+        <p><?=$projects?'Try another search or clear the selected filters.':'The club will share project updates here soon.'?></p>
       </div>
     </div>
   </section>
@@ -108,20 +121,4 @@ $pageTitle='Projects'; include '_head.php';
     </div>
   </section>
 </main>
-
-<dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
-  <div class="project-dialog-content">
-    <form method="dialog" class="project-dialog-dismiss">
-      <button type="submit" aria-label="Close project details"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-    </form>
-    <img class="project-dialog-image" id="project-dialog-image" src="" alt="">
-    <div class="project-dialog-body">
-      <div class="project-dialog-meta"><span id="project-dialog-type"></span><span id="project-dialog-status"></span></div>
-      <h2 id="project-dialog-title"></h2>
-      <p id="project-dialog-description"></p>
-      <div class="project-dialog-tools"><i class="bi bi-tools" aria-hidden="true"></i><span id="project-dialog-tools"></span></div>
-      <a href="contact.php" class="btn btn-forest">Get involved <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-    </div>
-  </div>
-</dialog>
 <?php include '_footer.php'; ?>

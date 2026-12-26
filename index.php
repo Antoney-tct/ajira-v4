@@ -2,7 +2,19 @@
 require_once __DIR__.'/config/bootstrap.php';
 $pageTitle = 'Home';
 $pageDesc  = 'AJira Digital Club — official student club at Zetech University, Ruiru , Mangu Campus. Join 120+ members building digital careers.';
+$skillTracks = require __DIR__.'/config/skill-tracks.php';
 $projects = require __DIR__.'/config/project-showcase.php';
+try {
+  $managedProjects = db()->query('SELECT title,slug,type,description,tools,image,status FROM projects WHERE is_published=1 ORDER BY sort_order,id LIMIT 3')->fetchAll(PDO::FETCH_ASSOC);
+  $projects = $managedProjects;
+} catch (Throwable $error) {
+  error_log('Unable to load homepage projects: '.$error->getMessage());
+}
+$projectSlugForTitle = static function(string $title):string {
+  $ascii = function_exists('iconv') ? iconv('UTF-8','ASCII//TRANSLIT//IGNORE',$title) : $title;
+  $slug = strtolower(trim(preg_replace('/[^a-z0-9]+/i','-',is_string($ascii)?$ascii:$title)??'','-'));
+  return $slug !== '' ? $slug : 'project';
+};
 $homeEvents = [];
 $eventsQuerySucceeded = false;
 try {
@@ -101,7 +113,7 @@ include '_head.php';
 </div>
 
 <!-- SKILLS — hands-on learning tracks -->
-<section class="bg-warm home-skills">
+<section class="bg-warm home-skills" id="skills">
   <div class="wrap">
     <div class="home-section-head reveal">
       <div>
@@ -111,20 +123,16 @@ include '_head.php';
       <p>Practical sessions, friendly mentors, and room to try ideas before you take them to the real world.</p>
     </div>
     <div class="home-skill-grid">
-      <?php foreach([
-        ['bi-code-slash','Web Development','HTML, CSS, JavaScript and PHP','Build a portfolio website'],
-        ['bi-palette','Graphic Design','Canva, Figma and visual storytelling','Create a brand identity'],
-        ['bi-megaphone','Digital Marketing','SEO, social strategy and content','Grow an idea online'],
-        ['bi-briefcase','Freelancing','Find clients and manage real briefs','Pitch your first project'],
-      ] as $i=>[$icon,$title,$tools,$outcome]): ?>
+      <?php foreach(array_keys($skillTracks) as $i=>$slug): $skill=$skillTracks[$slug]; ?>
       <article class="home-skill-card reveal" style="transition-delay:<?=$i*.07?>s">
         <div class="home-skill-top">
-          <span class="home-skill-icon"><i class="bi <?=$icon?>"></i></span>
+          <span class="home-skill-icon"><i class="bi <?=e($skill['icon'])?>"></i></span>
           <span class="home-skill-number">0<?=$i+1?></span>
         </div>
-        <h3><?=$title?></h3>
-        <p><?=$tools?></p>
-        <div class="home-skill-outcome"><i class="bi bi-arrow-up-right-circle"></i> <?=$outcome?></div>
+        <h3><?=e($skill['title'])?></h3>
+        <p><?=e($skill['tools'])?></p>
+        <div class="home-skill-outcome"><i class="bi bi-arrow-up-right-circle"></i> <?=e($skill['outcome'])?></div>
+        <a class="home-skill-link" href="skill.php?track=<?=e(rawurlencode($slug))?>">Explore track <i class="bi bi-arrow-right"></i></a>
       </article>
       <?php endforeach; ?>
     </div>
@@ -166,7 +174,7 @@ include '_head.php';
     </div>
     <div class="home-project-grid">
       <?php foreach(array_slice($projects,0,3) as $i=>$project): ?>
-      <a class="home-project-card reveal" style="transition-delay:<?=$i*.08?>s" href="projects.php">
+      <a class="home-project-card reveal" style="transition-delay:<?=$i*.08?>s" href="project.php?slug=<?=rawurlencode((string)($project['slug']??$projectSlugForTitle((string)$project['title'])))?>">
         <div class="home-project-image">
           <img src="<?=e($project['image'])?>" alt="<?=e($project['title'])?> concept illustration" loading="lazy">
           <span><?=e($project['status'])?></span>
@@ -179,6 +187,7 @@ include '_head.php';
         </div>
       </a>
       <?php endforeach; ?>
+      <?php if(!$projects): ?><p class="home-project-note">New club projects are being prepared. Check back soon.</p><?php endif; ?>
     </div>
     <p class="home-project-note"><i class="bi bi-info-circle"></i> Project concepts and progress are shared by the club; explore the project page for details.</p>
   </div>

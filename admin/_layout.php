@@ -100,6 +100,9 @@ body::before{display:none}
     <div class="admin-links">
       <a href="index.php" class="admin-link <?=$pg==='dash'?'on':''?>" title="Dashboard" <?=$pg==='dash'?'aria-current="page"':''?>><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
       <a href="members.php" class="admin-link <?=$pg==='mem'?'on':''?>" title="Members" <?=$pg==='mem'?'aria-current="page"':''?>><i class="bi bi-people"></i><span>Members</span></a>
+      <a href="skill-interests.php" class="admin-link <?=$pg==='skills'?'on':''?>" title="Skill Interests" <?=$pg==='skills'?'aria-current="page"':''?>><i class="bi bi-mortarboard"></i><span>Skill Interests</span></a>
+      <a href="team.php" class="admin-link <?=$pg==='team'?'on':''?>" title="Team Page" <?=$pg==='team'?'aria-current="page"':''?>><i class="bi bi-person-vcard"></i><span>Team Page</span></a>
+      <a href="projects.php" class="admin-link <?=$pg==='projects'?'on':''?>" title="Projects" <?=$pg==='projects'?'aria-current="page"':''?>><i class="bi bi-kanban"></i><span>Projects</span></a>
       <a href="events.php" class="admin-link <?=$pg==='ev'?'on':''?>" title="Events" <?=$pg==='ev'?'aria-current="page"':''?>><i class="bi bi-calendar3"></i><span>Events</span></a>
       <a href="notifications.php" class="admin-link <?=$pg==='notif'?'on':''?>" title="Notifications" <?=$pg==='notif'?'aria-current="page"':''?>><i class="bi bi-bell"></i><span>Notifications</span></a>
       <a href="library.php" class="admin-link <?=$pg==='lib'?'on':''?>" title="File Library" <?=$pg==='lib'?'aria-current="page"':''?>><i class="bi bi-folder2-open"></i><span>File Library</span></a>

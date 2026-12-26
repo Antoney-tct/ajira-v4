@@ -5,7 +5,6 @@ include '_head.php';
 ?>
 <div class="page-hero">
   <div class="wrap page-hero-inner">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.php"><i class="bi bi-house-door-fill" aria-hidden="true"></i>Home</a></li><li class="breadcrumb-separator" aria-hidden="true"><i class="bi bi-chevron-right"></i></li><li aria-current="page">About</li></ol></nav>
     <div class="pg-label"><i class="bi bi-info-circle"></i> About the Club</div>
     <h1>Building <em>Digital Kenya</em>,<br>one student at a time.</h1>
     <p>Founded in 2021 at Zetech University, Ruiru — training, connecting, and launching Kenya's next generation of digital professionals.</p>

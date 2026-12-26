@@ -1,5 +1,8 @@
 .env
 assets/uploads/*
 !assets/uploads/**/.htaccess
+!assets/uploads/projects/
+assets/uploads/projects/*
+!assets/uploads/projects/.htaccess
 *.log
 .DS_Store
